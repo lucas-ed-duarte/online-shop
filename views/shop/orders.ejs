@@ -9,15 +9,20 @@
                 <% for(let order of orders) { %>
                     <div class="mb-3 bg-body-tertiary p-3 border">
                         <h4>Pedido#<%= order._id %></h4>
-                        <% for(let i of order.items) { %>
-                            <p class="mb-1 fw-semibold" ><%= i.name %> (x<%= i.quantity %>)</p>
+                        <% for(let product of order.products) { %>
+                            <p class="mb-1 fw-semibold" ><%= product.productData.name %> - x<%= product.quantity %></p>
                             <% } %>
-                            <p class="fw-bolder mb-0">Valor total: R$<%= order.totalPrice.toFixed(2) %></p>
-                    </div>
-                <% } %>
+                            <div class="d-flex justify-content-between">
+                                <p class="fw-bolder mb-0">Valor total: R$<%= order.totalValue.toFixed(2) %></p>
+                                <a class="link-primary ms-auto" href="/orders/<%= order._id %>">Nota fiscal</a>
+                            </div>
+                        </div>
+                        <% } %>
                 </div>
         <% } else { %>
+            <div class="text-center">
                 <h1>Você não fez nenhum pedido :(</h1>
+            </div>
         <% } %>
      </main>
 <%- include('../includes/footer') %>

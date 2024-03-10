@@ -1,0 +1,31 @@
+<%- include('../includes/head') %>
+</head>         
+<body>
+  <%- include('../includes/nav') %>
+    <main class="d-flex align-items-center p-5 mt-3 flex-column">
+      <% if(errorMessage) { %>
+        <div class="alert alert-danger text-danger">
+          <%= errorMessage %>
+        </div>
+      <% } %>
+        <h1 class="h3 mb-3 fw-normal">Cadastre-se</h1>
+        <form style="width: 325px;" action="/signup" method="POST" novalidate>
+          <input type="hidden" name="CSRFToken" value="<%= csrfToken %>">
+            <div class="form-floating">
+              <input type="email" name="email" class="form-control <%= errorPath == 'email' ? 'is-invalid' : '' %>" id="floatingInput" placeholder="name@example.com" value="<%= userInput.email %>">
+              <label for="floatingInput">Email</label>
+            </div>
+            <div class="form-floating">
+              <input type="password" name="password" class="form-control <%= errorPath == 'password' ? 'is-invalid' : '' %>" id="floatingPassword" placeholder="Password" value="<%= userInput.password %>">
+              <label for="floatingPassword">Senha</label>
+            </div>
+            <div class="form-floating">
+              <input type="password" name="passwordConfirm" class="form-control <%= errorPath == 'passwordConfirm' ? 'is-invalid' : '' %>" id="floatingPassword" placeholder="Password" value="<%= userInput.passwordConfirm %>">
+              <label for="floatingPassword">Confirme sua senha</label>
+            </div>
+        
+            <button class="btn btn-primary w-100 py-2 mt-4" type="submit">Criar conta</button>
+          </form>
+    </main>
+
+      <%- include('../includes/footer') %>

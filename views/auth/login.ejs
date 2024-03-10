@@ -1,0 +1,31 @@
+<%- include('../includes/head') %>
+</head>         
+<body>
+  <%- include('../includes/nav') %>
+    <main class="d-flex align-items-center p-5 mt-3 flex-column">
+      <% if(errorMessage) { %>
+        <div class="alert alert-danger text-danger">
+          <%= errorMessage %>
+        </div>
+      <% } %>
+        <h1 class="h3 mb-3 fw-normal">Faça login</h1>
+        <div style="width: 325px;">
+          <form action="/login" method="POST" novalidate>
+            <input type="hidden" name="CSRFToken" value="<%= csrfToken %>">
+              <div class="form-floating">
+                <input type="email" name="email" class="form-control <%= errorPath == 'email' ? 'is-invalid' : '' %>" id="floatingInput" placeholder="name@example.com" value="<%= userInput.email %>">
+                <label for="floatingInput">Email</label>
+              </div>
+              <div class="form-floating">
+                <input type="password" name="password" class="form-control <%= errorPath == 'password' ? 'is-invalid' : '' %>" id="floatingPassword" placeholder="Password" value="<%= userInput.password %>">
+                <label for="floatingPassword">Senha</label>
+              </div>
+              <button class="btn btn-primary w-100 py-2 mt-4 mb-2" type="submit">Entrar</button>
+            </form>
+            <form action="/demo-login" method="post">
+              <p>Não quer fazer login?<button type="submit" class="link-primary border-0 bg-transparent">Entrar na conta demo</button></p>
+            </form>
+        </div>
+    </main>
+
+      <%- include('../includes/footer') %>

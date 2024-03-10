@@ -7,25 +7,45 @@
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="navbarSupportedContent">
-        <ul class="navbar-nav ms-auto me-auto mb-2 mb-lg-0">
+        <ul class="navbar-nav ms-auto me-auto mb-2 mb-lg-0 order-1 order-md-0">
           <li class="nav-item">
-            <a class="nav-link <%= currentPage == 'index' ? 'active' : '' %>" href="/">Produtos</a>
+            <a class="nav-link <%= activePage == 'index' ? 'active' : '' %>" href="/">Produtos</a>
+          </li>
+          <% if(isLoggedIn === true) { %>
+            
+            <li class="nav-item">
+              <a class="nav-link <%= activePage == 'cart' ? 'active' : '' %>" href="/cart">Carrinho <span class="badge text-bg-primary"><%= cart.items.length > 0 ? cart.items.length : ''  %></span></a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link <%= activePage == 'orders' ? 'active' : '' %>" href="/orders">Pedidos</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link <%= activePage == 'admin-products' ? 'active' : '' %>" href="/admin/admin-products">Produtos(admin)</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link <%= activePage == 'add-product' ? 'active' : '' %>" href="/admin/add-product">Adicionar produto(admin)</a>
+            </li>
+          </ul>
+            <ul class="navbar-nav mb-md-2 mb-lg-0 ms-auto mb-0">
+              <li class="nav-item">
+                <form action="/logout" method="post">
+                  <input type="hidden" name="CSRFToken" value="<%= csrfToken %>">
+                  <button class="nav-link border-0">Sair</button>
+                </form>
+              </li>
+            </ul>
+          <% } else { %>
+          </ul>
+          <ul class="navbar-nav mb-md-2 mb-lg-0 ms-auto mb-0">
+          <li class="nav-item">
+            <a class="btn btn-outline-light py-1" href="/login">Login</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link <%= currentPage == 'cart' ? 'active' : '' %>" href="/cart">Carrinho <span class="badge text-bg-primary"><%= cart.items.length > 0 ? cart.items.length : ''  %></span></a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link <%= currentPage == 'orders' ? 'active' : '' %>" href="/orders">Pedidos</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link <%= currentPage == 'admin-products' ? 'active' : '' %>" href="/admin/admin-products">Produtos(admin)</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link <%= currentPage == 'add-product' ? 'active' : '' %>" href="/admin/add-product">Adicionar produto(admin)</a>
+            <a class="btn btn-outline-light py-1" href="/signup">Cadastre-se</a>
           </li>
         </ul>
+        <% } %>
       </div>
-
     </div>
 
   </nav>

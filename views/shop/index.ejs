@@ -7,7 +7,7 @@
           <% for(let product of products) { %>
             <div class="card text-center rounded-0 bg-body-tertiary">
               <div class="img-container">
-                <img src="<%= product.url %>" class="card-img-top rounded-0" alt="imagem do produto">
+                <img src="/<%= product.url %>" class="card-img-top rounded-0" alt="imagem do produto">
               </div>
               <div class="card-body">
                 <h5 class="card-title"><%= product.name %></h5>
@@ -23,5 +23,5 @@
               <h1>Nenhum produto encontrado.</h1>
           <% } %>
       </main>
-
+      <%- include('../includes/pagination') %>
       <%- include('../includes/footer') %>

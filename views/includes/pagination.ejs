@@ -1,0 +1,12 @@
+<section class="d-flex justify-content-center gap-3">
+    <% if(currentPage !== 1) { %>
+      <a class="btn btn-outline-success" href="?page=1">1</a>
+    <% } %>
+    <% if(hasPreviousPage && previousPage !== 1) { %>
+      <a class="btn btn-outline-success" href="?page=<%= previousPage %>"><%= previousPage %></a>
+    <% } %>
+    <a class="btn btn-outline-success active" href="?page=<%= currentPage %>"><%= currentPage %></a>
+    <% if(hasNextPage) { %>
+      <a class="btn btn-outline-success" href="?page=<%= nextPage %>"><%= nextPage %></a>
+    <% } %>          
+  </section>
