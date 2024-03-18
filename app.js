@@ -1,5 +1,7 @@
+require('dotenv').config()
 const User = require('./models/user')
 const express = require('express')
+const helmet = require('helmet')
 const path = require('path')
 const bodyParser = require('body-parser')
 const multer = require('multer')
@@ -8,8 +10,8 @@ const { csrfSync } = require("csrf-sync")
 const { generateToken } = csrfSync()
 const session = require('express-session')
 const MongoDBStore = require('connect-mongodb-session')(session)
-const URI = ''
-const store = new MongoDBStore({uri: URI, collection: 'sessions'})
+const MONGO_URI = `mongodb+srv://${process.env.MONGO_USER}:${process.env.MONGO_PASSWORD}@cluster0.v8f3lt2.mongodb.net/${process.env.MONGO_DEFAULT_DATABASE}`
+const store = new MongoDBStore({uri: MONGO_URI, collection: 'sessions'})
 const flash = require('connect-flash')
 const shopRoutes = require('./routes/shop')
 const adminRoutes = require('./routes/admin')
@@ -38,6 +40,7 @@ const fileStorage = multer.diskStorage({
     }
   };
 
+app.use(helmet())
 app.use(express.static('public'))
 app.use('/images', express.static('images'))
 app.use(bodyParser.urlencoded({extended: true}))
@@ -75,10 +78,8 @@ app.use(authRoutes)
 app.use(errorController.get404)
 app.use(errorController.get500)
 
-mongoose.connect(URI)
+mongoose.connect(MONGO_URI)
 .then(() => {
-    console.log('Connected!')
-    app.listen(3000, () => {
-        console.log('Listening on port 3000')
+    app.listen(process.env.PORT || 3000, () => {
     })
 })
